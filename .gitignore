@@ -1,0 +1,27 @@
+# Local backups / quarantine / template copies
+_backup_*/
+_quarantine_*/
+backups/
+iPortfolio-v1.0.0/
+bootstrap-5.3.9-dist/
+
+# Personal / unrelated local folders
+Desktop/
+
+# Editor / tool folders
+.vscode/
+.qodo/
+
+# Backup / temp files
+*.bak
+*.bak-*
+*.tmp
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs
+*.log
