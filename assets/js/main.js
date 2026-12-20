@@ -121,24 +121,12 @@
   }
 
   /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
    * Animate the skills items on reveal
    */
   let skillsAnimation = document.querySelectorAll('.skills-animation');
   skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
+    item.querySelectorAll('.progress .progress-bar').forEach(el => {
+      el.style.width = el.getAttribute('aria-valuenow') + '%';
     });
   });
 
@@ -183,31 +171,53 @@
   });
 
   /**
-   * Init swiper sliders
+   * Init swiper sliders. The hero coverflow, project showreel and testimonials
+   * autoplay and share the same accessible pause/play control.
    */
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
       let config = JSON.parse(
         swiperElement.querySelector(".swiper-config").innerHTML.trim()
       );
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // shortcut: manual timer because Swiper's built-in autoplay stalls at rewind edge with 4 slides + group-of-3. Upgrade when slide count grows or Swiper fixes this.
-      const autoplayDelay = !reduceMotion && config.autoplay && config.autoplay.delay;
-      if (config.autoplay) config.autoplay = false;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isHero = swiperElement.classList.contains("hero-swiper");
+      if (isHero && reduceMotion) config.speed = 0;
 
-      let s;
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        s = new Swiper(swiperElement, config);
-      }
+      const swiper = new Swiper(swiperElement, config);
 
-      if (s && autoplayDelay) {
-        let timer = setInterval(function() { s.slideNext(); }, autoplayDelay);
-        swiperElement.addEventListener('mouseenter', function() { clearInterval(timer); timer = null; });
-        swiperElement.addEventListener('mouseleave', function() { if (!timer) timer = setInterval(function() { s.slideNext(); }, autoplayDelay); });
-        swiperElement.addEventListener('touchstart', function() { clearInterval(timer); timer = null; }, {passive: true});
-        swiperElement.addEventListener('touchend', function() { if (!timer) timer = setInterval(function() { s.slideNext(); }, autoplayDelay); });
+      const wrap = swiperElement.closest(".hero-showcase, .portfolio-showreel, .testimonials-wrap");
+      const toggle = wrap?.querySelector("[data-swiper-toggle]");
+      if (toggle && swiper.autoplay) {
+        const slideshowName = swiperElement.classList.contains("testimonials-swiper") ? "testimonial slideshow" : isHero ? "project carousel" : "project slideshow";
+        let paused = reduceMotion;
+        const renderToggle = () => {
+          toggle.setAttribute("aria-label", (paused ? "Play " : "Pause ") + slideshowName);
+          toggle.querySelector("i").className = paused ? "bi bi-play-fill" : "bi bi-pause-fill";
+        };
+        const setPaused = (value) => {
+          paused = value;
+          paused ? swiper.autoplay.stop() : swiper.autoplay.start();
+          renderToggle();
+        };
+        if (paused) swiper.autoplay.stop();
+        renderToggle();
+
+        toggle.addEventListener("click", () => setPaused(!paused));
+        swiperElement.addEventListener("focusin", () => swiper.autoplay.stop());
+        swiperElement.addEventListener("focusout", (event) => {
+          if (!paused && !swiperElement.contains(event.relatedTarget)) swiper.autoplay.start();
+        });
+
+        if (isHero) {
+          const pauseOnInteraction = () => setPaused(true);
+          swiperElement.addEventListener("pointerdown", pauseOnInteraction);
+          swiperElement.addEventListener("keydown", (event) => {
+            if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) pauseOnInteraction();
+          });
+          wrap.addEventListener("click", (event) => {
+            if (!paused && event.target.closest(".hero-swiper-prev, .hero-swiper-next, .hero-swiper-pagination")) pauseOnInteraction();
+          });
+        }
       }
     });
   }
