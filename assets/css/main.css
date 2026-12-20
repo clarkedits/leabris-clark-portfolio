@@ -202,8 +202,8 @@ h6 {
   margin: 0 2px;
   border-radius: 50%;
   text-align: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   transition: 0.3s;
 }
 
@@ -237,8 +237,8 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   cursor: pointer;
   position: fixed;
@@ -283,6 +283,7 @@ h6 {
   white-space: nowrap;
   transition: 0.3s;
   width: 100%;
+  min-height: 44px;
 }
 
 .navmenu a .navicon,
@@ -1261,8 +1262,11 @@ section,
 
 .portfolio .portfolio-filters li {
   cursor: pointer;
-  display: inline-block;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
   font-size: 14px;
   font-weight: 400;
   margin: 0 10px;
@@ -2755,4 +2759,155 @@ section,
   .contact-method {
     transition: none;
   }
+}
+
+/*--------------------------------------------------------------
+# Accessibility: touch targets, focus indicators, nav menu,
+# portfolio filter states, and the quote form
+--------------------------------------------------------------*/
+
+/* Visible focus indicator for all interactive controls. */
+.navmenu a:focus-visible,
+.navmenu .toggle-dropdown:focus-visible,
+.header .header-toggle:focus-visible,
+.header .social-links a:focus-visible,
+.portfolio .portfolio-filters li:focus-visible,
+.contact .contact-method:focus-visible,
+.contact-cta-row .btn-view-projects:focus-visible,
+.about-page-home-link:focus-visible,
+.quote-form button:focus-visible,
+.quote-form input:focus-visible,
+.quote-form select:focus-visible,
+.quote-form textarea:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* The mobile nav must not intercept clicks while the header is closed. */
+@media (max-width: 1199px) {
+  .header .navmenu {
+    display: none;
+  }
+  .header.header-show .navmenu {
+    display: block;
+  }
+}
+
+/* Quote form styling */
+.quote-form {
+  max-width: 760px;
+  margin: 0 auto 32px auto;
+  padding: 24px;
+  background-color: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  border-radius: 12px;
+}
+.quote-form-title {
+  margin-bottom: 4px;
+  font-family: var(--heading-font);
+}
+.quote-form-subtitle {
+  margin-bottom: 18px;
+  color: var(--default-color);
+}
+.quote-form .form-group {
+  margin-bottom: 16px;
+}
+.quote-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.quote-form input,
+.quote-form select,
+.quote-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--heading-color);
+  background-color: var(--background-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 70%);
+  border-radius: 8px;
+}
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus {
+  border-color: var(--accent-color);
+}
+.quote-form .field-error {
+  display: block;
+  min-height: 1em;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #B23B3B;
+}
+.quote-form .is-invalid {
+  border-color: #B23B3B;
+}
+.quote-form .quote-form-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--default-color);
+}
+.quote-form .form-status {
+  margin-top: 12px;
+  font-size: 15px;
+  min-height: 1.2em;
+}
+
+/* Small interactive controls: keep at least a 44x44 target. */
+.about-page-home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header .header-toggle {
+  border: none;
+}
+
+/*--------------------------------------------------------------
+# Pricing & Project Guide section
+--------------------------------------------------------------*/
+
+.pricing-table {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #2A2C31;
+  color: #C9C7C1;
+  font-size: 14px;
+}
+
+.pricing-row .pricing-service {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pricing-row:first-child {
+  border-top: 1px solid #2A2C31;
+}
+
+.pricing-price {
+  color: #F5F5F2;
+  font-family: var(--heading-font);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pricing-note {
+  max-width: 1000px;
+  margin: 16px auto 0;
+  color: #A8A9B4;
+  font-size: 13px;
+  line-height: 1.7;
 }

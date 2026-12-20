@@ -13,24 +13,63 @@
    * Header toggle
    */
   const headerToggleBtn = document.querySelector('.header-toggle');
+  const navLinks = document.querySelectorAll('#navmenu a');
+
+  function setNavOpen(open) {
+    const header = document.querySelector('#header');
+    header.classList.toggle('header-show', open);
+    if (headerToggleBtn) {
+      headerToggleBtn.classList.toggle('bi-list', !open);
+      headerToggleBtn.classList.toggle('bi-x', open);
+      headerToggleBtn.setAttribute('aria-expanded', String(open));
+    }
+    if (open && navLinks.length) {
+      // Move focus into the open menu so keyboard users land inside it.
+      setTimeout(() => navLinks[0].focus(), 50);
+    }
+  }
 
   function headerToggle() {
-    document.querySelector('#header').classList.toggle('header-show');
-    headerToggleBtn.classList.toggle('bi-list');
-    headerToggleBtn.classList.toggle('bi-x');
+    setNavOpen(!document.querySelector('#header').classList.contains('header-show'));
   }
-  headerToggleBtn.addEventListener('click', headerToggle);
+  if (headerToggleBtn) {
+    headerToggleBtn.addEventListener('click', headerToggle);
+    headerToggleBtn.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        headerToggleBtn.click();
+      }
+    });
+  }
 
   /**
    * Hide mobile nav on same-page/hash links
    */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
+  navLinks.forEach(navmenu => {
     navmenu.addEventListener('click', () => {
       if (document.querySelector('.header-show')) {
-        headerToggle();
+        setNavOpen(false);
       }
     });
 
+  });
+
+  /**
+   * Keyboard support for the mobile nav: Enter and Space activate nav
+   * links, Escape closes the menu.
+   */
+  navLinks.forEach(navmenu => {
+    navmenu.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        navmenu.click();
+      }
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setNavOpen(false);
+    }
   });
 
   /**
@@ -156,9 +195,16 @@
     });
 
     isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
+      filters.setAttribute('role', 'button');
+      filters.setAttribute('tabindex', '0');
+      filters.setAttribute('aria-pressed', filters.classList.contains('filter-active') ? 'true' : 'false');
       filters.addEventListener('click', function() {
         isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
         this.classList.add('filter-active');
+        this.setAttribute('aria-pressed', 'true');
+        Array.from(isotopeItem.querySelectorAll('.isotope-filters li')).forEach(function(other) {
+          other.setAttribute('aria-pressed', other.classList.contains('filter-active') ? 'true' : 'false');
+        });
         initIsotope.arrange({
           filter: this.getAttribute('data-filter')
         });
@@ -166,6 +212,12 @@
           aosInit();
         }
       }, false);
+      filters.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+          event.preventDefault();
+          this.click();
+        }
+      });
     });
 
   });
@@ -280,5 +332,87 @@
     });
   }
   initSkillBars();
+
+  /**
+   * Request a Quote form. Static site: validation runs client-side and a
+   * mailto link is opened with the message prefilled — nothing is sent
+   * unless the visitor's email client handles it.
+   */
+  const quoteForm = document.querySelector('#quote-form');
+  if (quoteForm) {
+    const statusEl = quoteForm.querySelector('.form-status');
+    const fields = {
+      name: quoteForm.querySelector('#quote-name'),
+      email: quoteForm.querySelector('#quote-email'),
+      service: quoteForm.querySelector('#quote-service'),
+      details: quoteForm.querySelector('#quote-details')
+    };
+    const errorSpans = {
+      name: quoteForm.querySelector('#quote-name-error'),
+      email: quoteForm.querySelector('#quote-email-error'),
+      service: quoteForm.querySelector('#quote-service-error'),
+      details: quoteForm.querySelector('#quote-details-error')
+    };
+
+    function setFieldError(input, span, message) {
+      span.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+      input.classList.add('is-invalid');
+    }
+    function setFieldValid(input, span) {
+      span.textContent = '';
+      input.removeAttribute('aria-invalid');
+      input.classList.remove('is-invalid');
+    }
+
+    quoteForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      let valid = true;
+      const name = (fields.name.value || '').trim();
+      const email = (fields.email.value || '').trim();
+      const service = fields.service.value;
+      const details = (fields.details.value || '').trim();
+
+      if (name.length < 2) {
+        setFieldError(fields.name, errorSpans.name, 'Please enter your full name.');
+        valid = false;
+      } else {
+        setFieldValid(fields.name, errorSpans.name);
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError(fields.email, errorSpans.email, 'Please enter a valid email address.');
+        valid = false;
+      } else {
+        setFieldValid(fields.email, errorSpans.email);
+      }
+
+      if (!service) {
+        setFieldError(fields.service, errorSpans.service, 'Please choose a service.');
+        valid = false;
+      } else {
+        setFieldValid(fields.service, errorSpans.service);
+      }
+
+      if (details.length < 10) {
+        setFieldError(fields.details, errorSpans.details, 'Please describe your project (at least 10 characters).');
+        valid = false;
+      } else {
+        setFieldValid(fields.details, errorSpans.details);
+      }
+
+      if (!valid) {
+        if (statusEl) statusEl.textContent = 'Please fix the errors above.';
+        return;
+      }
+
+      const subject = 'CLARK EDITS inquiry - ' + service;
+      const body = 'Name: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\nDetails: ' + details;
+      const mailto = 'mailto:leabrisclark52@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = mailto;
+      if (statusEl) statusEl.textContent = 'Your inquiry is ready. Your email app should open with the message filled in. No email has been sent yet.';
+      quoteForm.reset();
+    });
+  }
 
 })();

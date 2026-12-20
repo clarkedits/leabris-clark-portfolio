@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clarkedits.github.io/leabris-clark-portfolio/sitemap.xml
