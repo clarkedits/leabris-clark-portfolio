@@ -1874,6 +1874,24 @@ section,
   margin-top: 2px;
 }
 
+.testimonials .testimonial-proof {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.testimonials .testimonial-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #7A5B1E;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.testimonials .testimonial-proof a:hover {
+  color: #5E4514;
+}
+
 /* Portfolio page CTA */
 .btn-view-projects {
   display: inline-block;
@@ -2774,6 +2792,7 @@ section,
 .portfolio .portfolio-filters li:focus-visible,
 .contact .contact-method:focus-visible,
 .contact-cta-row .btn-view-projects:focus-visible,
+.testimonials .testimonial-proof a:focus-visible,
 .about-page-home-link:focus-visible,
 .quote-form button:focus-visible,
 .quote-form input:focus-visible,
