@@ -433,4 +433,94 @@
     });
   }
 
+  /**
+   * Case study modal (portfolio page). Content lives in
+   * assets/js/case-studies.js and is fetched on first click.
+   */
+  const caseModal = document.querySelector('#case-study-modal');
+  if (caseModal) {
+    const caseEyebrow = caseModal.querySelector('#case-study-eyebrow');
+    const caseTitle = caseModal.querySelector('#case-study-title');
+    const caseContent = caseModal.querySelector('#case-study-content');
+    const caseBody = caseModal.querySelector('#case-study-body');
+    let caseStudiesPromise = null;
+
+    const loadCaseStudies = () => {
+      if (window.CASE_STUDIES) return Promise.resolve();
+      if (!caseStudiesPromise) {
+        caseStudiesPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'assets/js/case-studies.js';
+          script.onload = resolve;
+          script.onerror = () => {
+            caseStudiesPromise = null;
+            reject(new Error('Case studies failed to load'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return caseStudiesPromise;
+    };
+
+    const showCaseMessage = (title, message) => {
+      if (caseModal.open) return;
+      caseEyebrow.textContent = 'Case Study';
+      caseTitle.textContent = title;
+      caseContent.innerHTML = `<p class="case-tagline">${message}</p>`;
+      document.documentElement.classList.add('case-modal-open');
+      caseModal.showModal();
+      caseBody.scrollTop = 0;
+    };
+
+    const openCaseStudy = (id) => {
+      if (caseModal.open || !window.CASE_STUDIES || !window.CASE_STUDIES[id]) return;
+      const data = window.CASE_STUDIES[id];
+      const list = (items) => items.map((text) => `<li>${text}</li>`).join('');
+      caseEyebrow.textContent = `Case Study · ${id} · ${data.category}`;
+      caseTitle.textContent = data.title;
+      caseContent.innerHTML = `
+        <p class="case-tagline">${data.tagline}</p>
+        <dl class="case-facts">
+          ${data.facts.map((fact) => `<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`).join('')}
+        </dl>
+        <figure class="case-figure">
+          <img src="${data.image}" alt="${data.imageAlt}" loading="lazy" decoding="async">
+        </figure>
+        <div class="case-section"><h3>Overview</h3><p>${data.overview}</p></div>
+        <div class="case-section"><h3>The Challenge</h3><p>${data.challenge}</p></div>
+        <div class="case-section"><h3>The Approach</h3><p>${data.approach}</p></div>
+        <div class="case-section"><h3>Design Details</h3><ul class="case-list">${list(data.details)}</ul></div>
+        <div class="case-section"><h3>Deliverables</h3><ul class="case-list">${list(data.deliverables)}</ul></div>
+        <div class="case-section"><h3>Outcome</h3><p>${data.outcome}</p></div>
+        <div class="case-cta">
+          <p>Need a design like this?</p>
+          <a href="index.html#contact" class="btn-view-projects">Request a Quote</a>
+          <button type="button" class="btn-case-close-secondary" data-case-close>Close</button>
+        </div>`;
+      document.documentElement.classList.add('case-modal-open');
+      caseModal.showModal();
+      caseBody.scrollTop = 0;
+    };
+
+    document.querySelectorAll('.btn-case-study').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.caseStudy;
+        loadCaseStudies()
+          .then(() => {
+            if (!window.CASE_STUDIES || !window.CASE_STUDIES[id]) throw new Error('Missing case study ' + id);
+            openCaseStudy(id);
+          })
+          .catch(() => showCaseMessage('Case study unavailable', 'Please check your connection and try again.'));
+      });
+    });
+
+    caseModal.addEventListener('click', (event) => {
+      // Delegated so the Close button rendered into the CTA is covered too.
+      if (event.target === caseModal || event.target.closest('[data-case-close]')) caseModal.close();
+    });
+    caseModal.addEventListener('close', () => {
+      document.documentElement.classList.toggle('case-modal-open', caseModal.open);
+    });
+  }
+
 })();

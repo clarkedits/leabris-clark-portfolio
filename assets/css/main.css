@@ -2891,3 +2891,278 @@ section,
   font-size: 13px;
   line-height: 1.7;
 }
+
+/*--------------------------------------------------------------
+# Case study button & modal (portfolio page)
+--------------------------------------------------------------*/
+.btn-case-study {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 10px 22px;
+  border: 1px solid #D4A84A;
+  border-radius: 6px;
+  background: transparent;
+  color: #D4A84A;
+  font-family: var(--default-font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.btn-case-study:hover {
+  background: #D4A84A;
+  color: #101114;
+}
+.btn-case-study:focus-visible {
+  outline: 2px solid #D4A84A;
+  outline-offset: 3px;
+}
+.btn-case-study span {
+  transition: transform 0.25s ease;
+}
+.btn-case-study:hover span {
+  transform: translateX(3px);
+}
+
+html.case-modal-open,
+html.case-modal-open body {
+  overflow: hidden;
+}
+
+.case-modal {
+  width: min(920px, calc(100vw - 32px));
+  max-width: 920px;
+  height: min(90vh, 900px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #2A2C31;
+  border-radius: 16px;
+  background: #16181C;
+  color: #C9C7C1;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.case-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.case-modal::backdrop {
+  background: rgba(6, 7, 9, 0.8);
+}
+.case-modal-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #2A2C31;
+  background: #121418;
+}
+.case-modal-eyebrow {
+  color: #D4A84A;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.case-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 1px solid #33363D;
+  border-radius: 50%;
+  background: transparent;
+  color: #F5F5F2;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.case-modal-close:hover {
+  border-color: #D4A84A;
+  color: #D4A84A;
+}
+.case-modal-close:focus-visible {
+  outline: 2px solid #D4A84A;
+  outline-offset: 3px;
+}
+.case-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 32px 36px;
+  scrollbar-width: thin;
+  scrollbar-color: #3A3D44 transparent;
+}
+.case-modal-title {
+  color: #F5F5F2;
+  font-family: var(--heading-font);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.case-tagline {
+  color: #C9C7C1;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 660px;
+  margin: 0 0 22px;
+}
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.case-facts > div {
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.case-facts dt {
+  color: #A8A9B4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.case-facts dd {
+  color: #F5F5F2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 0;
+}
+.case-figure {
+  margin: 0 0 28px;
+  padding: 16px;
+  background: #F7F5F1;
+  border: 1px solid #2A2C31;
+  border-radius: 12px;
+  text-align: center;
+}
+.case-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 460px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.case-section {
+  margin-bottom: 24px;
+}
+.case-section h3 {
+  color: #F5F5F2;
+  font-family: var(--heading-font);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+.case-section p {
+  color: #C9C7C1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+.case-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.case-list li {
+  position: relative;
+  padding-left: 20px;
+  color: #C9C7C1;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.case-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #D4A84A;
+}
+.case-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #2A2C31;
+}
+.case-cta p {
+  flex: 1 1 220px;
+  margin: 0;
+  color: #F5F5F2;
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 600;
+}
+.btn-case-close-secondary {
+  padding: 11px 22px;
+  border: 1px solid #3A3D44;
+  border-radius: 6px;
+  background: transparent;
+  color: #C9C7C1;
+  font-family: var(--default-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.btn-case-close-secondary:hover {
+  border-color: #D4A84A;
+  color: #D4A84A;
+}
+.btn-case-close-secondary:focus-visible {
+  outline: 2px solid #D4A84A;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .case-facts { grid-template-columns: 1fr; }
+  .case-modal-body { padding: 22px 20px 28px; }
+  .case-modal-title { font-size: 27px; }
+  .case-tagline { font-size: 15px; }
+  .case-figure { padding: 10px; }
+  .case-figure img { max-height: 320px; }
+}
+@media (max-width: 575px) {
+  .case-modal { width: calc(100vw - 16px); height: min(92vh, 900px); max-height: 92vh; border-radius: 12px; }
+  .case-modal-bar { padding: 12px 16px; }
+  .case-modal-body { padding: 18px 16px 24px; }
+  .case-modal-title { font-size: 24px; }
+  .case-cta { gap: 10px; }
+  .case-cta p { flex-basis: 100%; }
+  .case-cta .btn-view-projects,
+  .btn-case-close-secondary { flex: 1 1 auto; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-case-study,
+  .btn-case-study span,
+  .case-modal-close,
+  .btn-case-close-secondary { transition: none; }
+}
