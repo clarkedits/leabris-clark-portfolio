@@ -13,12 +13,17 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #555555; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #1A1A1A; /* Color for headings, subheadings and title throughout the website */
+  --background-color: #101114; /* Background color for the entire website, including individual sections */
+  --default-color: #D0D0D0; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #F5F5F2; /* Color for headings, subheadings and title throughout the website */
   --accent-color: #B68A32; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --surface-color: #1B1D21; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --page-background: /* Shared dark gold-glow background used by every page and section */
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(182, 138, 50, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(182, 138, 50, 0.06) 0%, transparent 70%),
+    repeating-linear-gradient(-45deg, transparent, transparent 34px, rgba(182, 138, 50, 0.035) 34px, rgba(182, 138, 50, 0.035) 35px),
+    linear-gradient(160deg, #101114 0%, #16181c 50%, #101114 100%);
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
@@ -34,8 +39,8 @@
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #F7F5F1;
-  --surface-color: #ffffff;
+  --background-color: #101114;
+  --surface-color: #1B1D21;
 }
 
 .dark-background {
@@ -56,7 +61,8 @@
 --------------------------------------------------------------*/
 body {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: #101114;
+  background-image: var(--page-background);
   font-family: var(--default-font);
 }
 
@@ -138,7 +144,8 @@ h6 {
 --------------------------------------------------------------*/
 .header {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: #101114;
+  background-image: var(--page-background);
   position: fixed;
   top: 0;
   left: 0;
@@ -374,7 +381,8 @@ h6 {
 --------------------------------------------------------------*/
 .footer {
   color: #a8a9b4;
-  background-color: #0B0B0C;
+  background-color: #101114;
+  background-image: var(--page-background);
   font-size: 14px;
   padding: 40px 0;
   position: relative;
@@ -487,7 +495,8 @@ h6 {
 --------------------------------------------------------------*/
 .page-title {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: #101114;
+  background-image: var(--page-background);
   padding: 25px 0;
   position: relative;
 }
@@ -524,7 +533,8 @@ h6 {
 section,
 .section {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: #101114;
+  background-image: var(--page-background);
   padding: 60px 0;
   overflow: clip;
 }
@@ -571,25 +581,8 @@ section,
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 55% 60% at 82% 35%, rgba(182, 138, 50, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 50% at 8% 90%, rgba(182, 138, 50, 0.08) 0%, transparent 70%),
-    linear-gradient(150deg, #0B0B0C 0%, #14161A 55%, #0B0B0C 100%);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 34px,
-    rgba(182, 138, 50, 0.035) 34px,
-    rgba(182, 138, 50, 0.035) 35px
-  );
+  background-color: #101114;
+  background-image: var(--page-background);
 }
 
 .hero .container {
@@ -927,42 +920,9 @@ section,
 --------------------------------------------------------------*/
 .about.section {
   background-color: #101114;
-  background-image:
-    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(182, 138, 50, 0.10) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(182, 138, 50, 0.06) 0%, transparent 70%),
-    linear-gradient(160deg, #101114 0%, #16181c 50%, #101114 100%);
+  background-image: var(--page-background);
   position: relative;
   overflow: hidden;
-}
-
-/* subtle diagonal accent lines */
-.about.section::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  right: -5%;
-  width: 55%;
-  height: 140%;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 28px,
-    rgba(182, 138, 50, 0.025) 28px,
-    rgba(182, 138, 50, 0.025) 29px
-  );
-  pointer-events: none;
-}
-
-.about.section::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  top: 8%;
-  width: 180px;
-  height: 180px;
-  border: 1px solid rgba(182, 138, 50, 0.12);
-  transform: rotate(45deg);
-  pointer-events: none;
 }
 
 .about .section-title h2 {
@@ -1155,7 +1115,7 @@ section,
 }
 
 .skills .skill-percent {
-  color: #555;
+  color: #C9C7C1;
   font-weight: 600;
   font-size: 14px;
   font-family: var(--heading-font);
@@ -1164,7 +1124,7 @@ section,
 
 .skills .skill-bar {
   height: 8px;
-  background: #DDD8CE;
+  background: #2A2C31;
   border-radius: 2px;
   overflow: hidden;
 }
@@ -1278,7 +1238,7 @@ section,
 
 .portfolio .portfolio-filters li:hover,
 .portfolio .portfolio-filters li.filter-active {
-  color: #7A5B1E;
+  color: #D4A84A;
 }
 
 .portfolio .portfolio-filters li:first-child {
@@ -1779,18 +1739,19 @@ section,
   border: 1px solid #2A2C31;
 }
 
+.text-muted,
 .dark-background .text-muted {
   color: #a8a9b4 !important;
 }
 
 /* Testimonials - sample cards (brand-aligned) */
 .testimonials .testimonial-sample-note {
-  color: #7a6a4a;
+  color: #A8A9B4;
   font-size: 14px;
 }
 .testimonials .testimonial-card {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-radius: 14px;
   padding: 28px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
@@ -1802,20 +1763,20 @@ section,
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #7A5B1E;
+  color: #D4A84A;
   border: 1px solid rgba(182, 138, 50, 0.35);
   border-radius: 999px;
   padding: 4px 10px;
   margin-bottom: 14px;
 }
 .testimonials .testimonial-category {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-weight: 700;
   font-size: 15px;
   margin-bottom: 12px;
 }
 .testimonials .testimonial-quote {
-  color: #555555;
+  color: #C9C7C1;
   line-height: 1.75;
   margin-bottom: 18px;
   font-style: italic;
@@ -1837,7 +1798,7 @@ section,
   top: 4px;
 }
 .testimonials .testimonial-author {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 14px;
   font-weight: 600;
 }
@@ -1869,7 +1830,7 @@ section,
 }
 
 .testimonials .testimonial-role {
-  color: #7a6a4a;
+  color: #A8A9B4;
   font-size: 13px;
   margin-top: 2px;
 }
@@ -1883,13 +1844,13 @@ section,
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .testimonials .testimonial-proof a:hover {
-  color: #5E4514;
+  color: #E8C878;
 }
 
 /* Portfolio page CTA */
@@ -1927,34 +1888,34 @@ section,
   
 }
 .about-page-eyebrow {
-  color: #7A5B1E;
+  color: #D4A84A;
   font-weight: 700;
   letter-spacing: 0.12em;
   font-size: 13px;
   text-transform: uppercase;
 }
 .about-page-heading {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 34px;
   font-weight: 700;
   margin-bottom: 6px;
 }
 .about-page-role {
-  color: #7A5B1E;
+  color: #D4A84A;
   font-weight: 600;
   margin-bottom: 18px;
   
 }
 .about-page-card {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-radius: 10px;
   padding: 18px 20px;
   display: flex;
   align-items: flex-start;
   gap: 12px;
   height: 100%;
-  color: #1A1A1A;
+  color: #F5F5F2;
   box-shadow: 0 4px 14px rgba(0,0,0,0.03);
   
 }
@@ -1968,8 +1929,8 @@ section,
   font-weight: 500;
 }
 .about-page-step {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-radius: 12px;
   padding: 28px 24px;
   height: 100%;
@@ -1977,31 +1938,31 @@ section,
 }
 .about-page-step-num {
   display: inline-block;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   margin-bottom: 10px;
 }
 .about-page-step h3 {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 10px;
 }
 .about-page-step p {
-  color: #555;
+  color: #C9C7C1;
 }
 .about-page-note {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-left: 4px solid #B68A32;
   border-radius: 10px;
   padding: 24px 24px;
   max-width: 900px;
 }
 .about-page-placeholder {
-  color: #666;
+  color: #A8A9B4;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -2047,7 +2008,7 @@ section,
 .about-page-btn-outline {
   background: transparent;
   border: 1px solid #B68A32;
-  color: #B68A32;
+  color: #D4A84A;
 }
 .about-page-btn-outline:hover {
   background: #B68A32;
@@ -2069,15 +2030,15 @@ section,
 
 /* Portfolio page - vertical case-study layout */
 .project-entry {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-radius: 14px;
   padding: 32px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.04);
 }
 .project-number {
   display: inline-block;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -2085,25 +2046,25 @@ section,
   margin-bottom: 10px;
 }
 .project-title {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 30px;
   font-weight: 700;
   margin-bottom: 8px;
 }
 .project-category {
-  color: #7a6a4a;
+  color: #A8A9B4;
   font-weight: 600;
   margin-bottom: 14px;
 }
 .project-desc {
-  color: #555555;
+  color: #C9C7C1;
   line-height: 1.75;
   margin-bottom: 22px;
   max-width: 760px;
 }
 .project-media {
   background: #F7F5F1;
-  border: 1px solid #E7E2D9;
+  border: 1px solid #2A2C31;
   border-radius: 10px;
   padding: 16px;
   text-align: center;
@@ -2124,8 +2085,8 @@ section,
 
 /* Portfolio horizontal editorial cards */
 .project-card {
-  background: #ffffff;
-  border: 1px solid #E7E2D9;
+  background: #1B1D21;
+  border: 1px solid #2A2C31;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0,0,0,0.04);
@@ -2148,7 +2109,7 @@ section,
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-right: 1px solid #E7E2D9;
+  border-right: 1px solid #2A2C31;
 }
 .project-card .project-image {
   display: block;
@@ -2165,7 +2126,7 @@ section,
 }
 .project-card .project-number {
   display: block;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-size: 52px;
   line-height: 1;
   font-weight: 700;
@@ -2173,24 +2134,24 @@ section,
   font-family: var(--heading-font);
 }
 .project-card .project-title {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 34px;
   font-weight: 700;
   margin-bottom: 10px;
 }
 .project-card .project-category {
-  color: #7a6a4a;
+  color: #A8A9B4;
   font-weight: 600;
   margin-bottom: 16px;
   font-size: 15px;
 }
 .project-card .project-desc {
-  color: #555555;
+  color: #C9C7C1;
   line-height: 1.8;
   max-width: 520px;
 }
 @media (max-width: 991px) {
-  .project-card .project-media { border-right: 0; border-bottom: 1px solid #E7E2D9; }
+  .project-card .project-media { border-right: 0; border-bottom: 1px solid #2A2C31; }
   .project-card .project-info { padding: 28px 24px; }
   .project-card .project-number { font-size: 42px; }
   .project-card .project-title { font-size: 28px; }
@@ -2218,16 +2179,6 @@ section,
 /*--------------------------------------------------------------
 # Audit fixes (Dec 2026): readable gold text on light, rates/FAQ, case studies
 --------------------------------------------------------------*/
-.light-background .about-page-btn-outline {
-  color: #7A5B1E;
-  border-color: #7A5B1E;
-}
-.light-background .about-page-btn-outline:hover {
-  background: #7A5B1E;
-  border-color: #7A5B1E;
-  color: #ffffff;
-}
-
 .contact .contact-meta {
   color: #C9C7C1;
   font-size: 14px;
@@ -2270,17 +2221,17 @@ section,
 }
 
 .testimonials .testimonials-more {
-  color: #7a6a4a;
+  color: #A8A9B4;
   margin-top: 20px;
   margin-bottom: 0;
 }
 .testimonials .testimonials-more a {
-  color: #7A5B1E;
+  color: #D4A84A;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .testimonials .testimonials-more a:hover {
-  color: #5E4514;
+  color: #E8C878;
 }
 
 .case-study-tag {
@@ -2289,22 +2240,22 @@ section,
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7A5B1E;
+  color: #D4A84A;
   margin-bottom: 6px;
 }
 .case-study h3 {
   font-family: var(--heading-font);
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-weight: 700;
   line-height: 1.35;
 }
 .case-study p {
   font-size: 14px;
   line-height: 1.65;
-  color: #555555;
+  color: #C9C7C1;
 }
 .case-study strong {
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-weight: 600;
 }
 
@@ -2314,8 +2265,8 @@ section,
 .portfolio-showreel {
   margin: 0 0 34px;
   padding: 18px 0 22px;
-  border-top: 1px solid #E7E2D9;
-  border-bottom: 1px solid #E7E2D9;
+  border-top: 1px solid #2A2C31;
+  border-bottom: 1px solid #2A2C31;
 }
 
 .showreel-head {
@@ -2330,7 +2281,7 @@ section,
 .showreel-label {
   flex: 1 1 240px;
   margin: 0;
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-family: var(--heading-font);
   font-size: 15px;
   font-weight: 700;
@@ -2339,7 +2290,7 @@ section,
 .showreel-label span {
   display: inline-block;
   margin-left: 10px;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-family: var(--default-font);
   font-size: 12px;
   font-weight: 500;
@@ -2359,10 +2310,10 @@ section,
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid #D8D2C6;
+  border: 1px solid #2A2C31;
   border-radius: 50%;
-  background: #ffffff;
-  color: #1A1A1A;
+  background: #1B1D21;
+  color: #F5F5F2;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -2374,7 +2325,7 @@ section,
 }
 
 .showreel-controls button:focus-visible {
-  outline: 2px solid #7A5B1E;
+  outline: 2px solid #D4A84A;
   outline-offset: 2px;
 }
 
@@ -2397,9 +2348,9 @@ section,
 .showreel-card {
   display: block;
   overflow: hidden;
-  border: 1px solid #E7E2D9;
+  border: 1px solid #2A2C31;
   border-radius: 12px;
-  background: #ffffff;
+  background: #1B1D21;
   color: inherit;
   transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
@@ -2411,7 +2362,7 @@ section,
 }
 
 .showreel-card:focus-visible {
-  outline: 2px solid #7A5B1E;
+  outline: 2px solid #D4A84A;
   outline-offset: 3px;
 }
 
@@ -2427,14 +2378,14 @@ section,
 .showreel-caption {
   display: block;
   padding: 12px 14px 14px;
-  border-top: 1px solid #E7E2D9;
+  border-top: 1px solid #2A2C31;
 }
 
 .showreel-caption strong {
   display: -webkit-box;
   min-height: 36px;
   overflow: hidden;
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
@@ -2446,7 +2397,7 @@ section,
   display: block;
   margin-top: 3px;
   overflow: hidden;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -2495,7 +2446,7 @@ section,
 .testimonials-bar-label {
   flex: 1 1 240px;
   margin: 0;
-  color: #1A1A1A;
+  color: #F5F5F2;
   font-family: var(--heading-font);
   font-size: 15px;
   font-weight: 700;
@@ -2504,7 +2455,7 @@ section,
 .testimonials-bar-label span {
   display: inline-block;
   margin-left: 10px;
-  color: #7A5B1E;
+  color: #D4A84A;
   font-family: var(--default-font);
   font-size: 12px;
   font-weight: 500;
@@ -2859,10 +2810,10 @@ section,
   min-height: 1em;
   margin-top: 4px;
   font-size: 14px;
-  color: #B23B3B;
+  color: #F08A8A;
 }
 .quote-form .is-invalid {
-  border-color: #B23B3B;
+  border-color: #F08A8A;
 }
 .quote-form .quote-form-note {
   margin-top: 12px;
