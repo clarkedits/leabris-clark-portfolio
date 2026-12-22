@@ -198,7 +198,7 @@ window.CASE_STUDIES = {
     details: [
       "Cream-white and golden-yellow palette with tonal curved linework.",
       "Contrast collar and sleeve bands define the athletic silhouette.",
-      "Club crest on the left chest, sport mark on the right.",
+      "Club crest on the left chest and a customer-requested meme logo on the right.",
       "Back: surname above a large outlined number, framed by diagonal shoulder graphics."
     ],
     deliverables: [

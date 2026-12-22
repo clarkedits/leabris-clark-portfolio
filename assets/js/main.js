@@ -1,4 +1,4 @@
-/**
+﻿/**
 * Template Name: iPortfolio
 * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
 * Updated: Jun 29 2024 with Bootstrap v5.3.3
@@ -383,7 +383,7 @@
       input.classList.remove('is-invalid');
     }
 
-    quoteForm.addEventListener('submit', function (event) {
+    quoteForm.addEventListener('submit', async function (event) {
       event.preventDefault();
       let valid = true;
       const name = (fields.name.value || '').trim();
@@ -420,16 +420,52 @@
       }
 
       if (!valid) {
-        if (statusEl) statusEl.textContent = 'Please fix the errors above.';
+        if (statusEl) {
+          statusEl.style.color = '#ff8a8a';
+          statusEl.textContent = 'Please fix the errors above.';
+        }
         return;
       }
 
+      const submitBtn = quoteForm.querySelector('button[type="submit"]');
+      const endpoint = (quoteForm.getAttribute('action') || '').trim();
       const subject = 'CLARK EDITS inquiry - ' + service;
       const body = 'Name: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\nDetails: ' + details;
-      const mailto = 'mailto:leabrisclark52@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.location.href = mailto;
-      if (statusEl) statusEl.textContent = 'Your inquiry is ready. Your email app should open with the message filled in. No email has been sent yet.';
-      quoteForm.reset();
+
+      // Safety net until Formspree form ID is set.
+      if (!endpoint || endpoint.includes('YOUR_FORM_ID')) {
+        const mailto = 'mailto:clarkyyy05052@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
+        if (statusEl) {
+          statusEl.style.color = '#C9C7C1';
+          statusEl.textContent = 'Formspree is not connected yet (replace YOUR_FORM_ID in index.html). Your email app was opened as a fallback.';
+        }
+        return;
+      }
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+      if (statusEl) { statusEl.style.color = '#C9C7C1'; statusEl.textContent = 'Sending your message...'; }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name, email: email, service: service, details: details, _subject: subject })
+        });
+        if (res.ok) {
+          quoteForm.reset();
+          Object.keys(fields).forEach((key) => { fields[key].classList.remove('is-valid', 'is-invalid'); if (errorSpans[key]) errorSpans[key].textContent = ''; });
+          if (statusEl) { statusEl.style.color = '#8fd19a'; statusEl.textContent = 'Message sent. Thank you — I will reply within 24 hours.'; }
+        } else {
+          let msg = 'Something went wrong. Please try again or email me directly.';
+          try { const data = await res.json(); if (data && data.errors && data.errors[0] && data.errors[0].message) msg = data.errors[0].message; } catch (e) { /* ignore */ }
+          if (statusEl) { statusEl.style.color = '#ff8a8a'; statusEl.textContent = msg; }
+        }
+      } catch (e) {
+        if (statusEl) { statusEl.style.color = '#ff8a8a'; statusEl.textContent = 'Could not send right now. Please check your connection or email me directly.'; }
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Inquiry'; }
+      }
     });
   }
 
