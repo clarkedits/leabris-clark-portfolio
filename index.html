@@ -31,7 +31,8 @@
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"></noscript>
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
@@ -148,7 +149,7 @@
                   <div class="swiper-slide">
                     <a href="assets/img/portfolio/branding2-full.webp" class="hero-slide-link glightbox" data-gallery="portfolio-gallery-hero" title="Prism Bee Media — Branding" aria-label="View Prism Bee Media project full size">
                       <span class="hero-slide-media">
-                        <img src="assets/img/portfolio/branding2-thumb.webp" alt="Prism Bee Media geometric logo design by Leabris Clark" width="700" height="700" loading="eager" fetchpriority="high" decoding="async">
+                        <img src="assets/img/portfolio/branding2-thumb.webp" alt="Prism Bee Media geometric logo design by Leabris Clark" width="700" height="700" loading="eager" decoding="async">
                       </span>
                       <span class="hero-slide-caption"><strong>Prism Bee Media</strong><span>Branding</span></span>
                     </a>
@@ -156,7 +157,7 @@
                   <div class="swiper-slide">
                     <a href="assets/img/portfolio/Branding3-full.webp" class="hero-slide-link glightbox" data-gallery="portfolio-gallery-hero" title="SSC Premium Polo Shirt Uniform — Branding &amp; Printing" aria-label="View SSC Premium Polo Shirt Uniform project full size">
                       <span class="hero-slide-media">
-                        <img src="assets/img/portfolio/Branding3-thumb.webp" alt="SSC premium orange and black polo shirt uniform design by Leabris Clark" width="700" height="700" loading="eager" fetchpriority="high" decoding="async">
+                        <img src="assets/img/portfolio/Branding3-thumb.webp" alt="SSC premium orange and black polo shirt uniform design by Leabris Clark" width="700" height="700" loading="eager" decoding="async">
                       </span>
                       <span class="hero-slide-caption"><strong>SSC Premium Polo Shirt Uniform</strong><span>Branding &amp; Printing</span></span>
                     </a>
@@ -469,13 +470,18 @@
           <div class="swiper init-swiper showreel-swiper">
             <script type="application/json" class="swiper-config">
               {
-                "slidesPerView": "auto",
+                "slidesPerView": 1.2,
+                "centeredSlides": true,
                 "spaceBetween": 16,
-                "rewind": true,
+                "loop": true,
                 "speed": 650,
                 "grabCursor": true,
                 "autoplay": { "delay": 3200, "disableOnInteraction": false, "pauseOnMouseEnter": true },
-                "navigation": { "nextEl": ".showreel-next", "prevEl": ".showreel-prev" }
+                "navigation": { "nextEl": ".showreel-next", "prevEl": ".showreel-prev" },
+                "breakpoints": {
+                  "768": { "slidesPerView": 3 },
+                  "1200": { "slidesPerView": 5 }
+                }
               }
             </script>
             <div class="swiper-wrapper">
@@ -1049,7 +1055,6 @@
   <div id="preloader"></div>
 
   <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>

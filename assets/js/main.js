@@ -172,9 +172,9 @@
   /**
    * Initiate glightbox
    */
-  const glightbox = GLightbox({
+  const glightbox = typeof GLightbox !== "undefined" ? GLightbox({
     selector: '.glightbox'
-  });
+  }) : null;
 
   /**
    * Init isotope layout and filters
@@ -236,6 +236,24 @@
       if (isHero && reduceMotion) config.speed = 0;
 
       const swiper = new Swiper(swiperElement, config);
+
+      if (swiperElement.classList.contains("showreel-swiper")) {
+        const markCenter = () => {
+          let closest = null;
+          let closestDist = Infinity;
+          swiper.slides.forEach((slide) => {
+            const dist = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 + swiper.translate - swiper.width / 2);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closest = slide;
+            }
+          });
+          swiper.slides.forEach((slide) => slide.classList.toggle("is-centered", slide === closest));
+        };
+        swiper.on("setTranslate", markCenter);
+        swiper.on("resize", markCenter);
+        markCenter();
+      }
 
       const wrap = swiperElement.closest(".hero-showcase, .portfolio-showreel, .testimonials-wrap");
       const toggle = wrap?.querySelector("[data-swiper-toggle]");
