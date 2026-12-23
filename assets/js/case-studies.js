@@ -123,11 +123,11 @@ window.CASE_STUDIES = {
   },
 
   "05": {
-    title: "Region VII Farmers Association Uniform",
+    title: "Region XII Farmers Association Uniform",
     category: "Branding & Printing",
     tagline: "A green-and-gold uniform that wears the organization's identity with pride.",
     image: "assets/img/portfolio/branding5-full.webp",
-    imageAlt: "Region VII Farmers Association green and gold polo shirt uniform design by Leabris Clark",
+    imageAlt: "Region XII Farmers Association green and gold polo shirt uniform design by Leabris Clark",
     facts: [
       { label: "Client", value: "Tribal Multi-Purpose Farmers Association, Inc." },
       { label: "Industry", value: "Agriculture & community" },
